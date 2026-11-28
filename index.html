@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی النازحسینعلی | هوش مصنوعی</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        :root {
+            --primary: #6c5ce7;
+            --accent: #00cec9;
+            --gold: #fdcb6e;
+            --dark: #050510;
+        }
+
+        html, body { overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--dark);
+            color: white;
+            line-height: 1.8;
+        }
+
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+            animation: fadeInUp 1s ease;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a29bfe, #00cec9, #fdcb6e);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 30px rgba(0,0,0,0.9);
+        }
+
+        .section-desc {
+            color: rgba(255,255,255,0.8);
+            max-width: 680px;
+            margin: 0 auto 40px;
+            font-size: 1.05rem;
+            line-height: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fdcb6e, #e17055);
+            color: #1a1a1a;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .section-desc { font-size: 0.98rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <header id="hero">
+        <div class="container">
+            <div class="hero-badge">🚀 آکادمی شخصی النازحسینعلی</div>
+            <h1>به دنیای <span class="gradient-text">هوش مصنوعی</span> خوش آمدی</h1>
+            <p>با ذرات نورانی، مسیر یادگیری را کشف کن. هر بخش داستانی از شکل‌ها و ایده‌هاست. با اسکرول کردن، هزاران ذره به هم می‌پیوندند و شکلی تازه می‌سازند؛ گویی مغز دیجیتال در حال بیدار شدن است.</p>
+        </div>
+    </header>
+
+    <section class="content-section" data-shape="text" data-text="AI">
+        <div class="container">
+            <h2 class="section-title">هوش <span class="gradient-text">مصنوعی</span></h2>
+            <p class="section-desc">هوش مصنوعی تنها یک فناوری نیست؛ نگاهی تازه به توانایی ذهن است. مجموعه‌ای از الگوریتم‌ها که از داده‌ها می‌آموزند، الگوها را کشف می‌کنند و تصمیم می‌گیرند. از دستیارهای صوتی تا خودروهای خودران، از تشخیص بیماری تا خلق هنر، همه‌جا ردپای آن دیده می‌شود. آینده‌ای که امروز می‌سازیم، با همین خطوط کد و ایده‌های کوچک آغاز می‌شود.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="book">
+        <div class="container">
+            <h2 class="section-title">کتابخانه <span class="gradient-text">دانش</span></h2>
+            <p class="section-desc">هر کتاب، دریچه‌ای است به جهانی که پیش از ما اندیشه شده است. در کتابخانه دانش، واژه‌ها پل می‌شوند میان نسل‌ها؛ از فیلسوفان باستان تا مهندسان امروز. یادگیری مداوم، مهم‌ترین سرمایه هر انسانی است و کتاب، همیشه‌ترین همراهی است که هرگز از پا نمی‌نشیند. کتاب را باز کن، صفحاتش را ورق بزن، و بگذار دانش، چراغ راهت شود.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="brain">
+        <div class="container">
+            <h2 class="section-title">مغز <span class="gradient-text">متفکر</span></h2>
+            <p class="section-desc">پیچیده‌ترین ماشین جهان، درون جمجمه‌ی توست. میلیاردها نورون با اتصالاتی بی‌شمار، چین‌خوردگی‌های سطح مغز را می‌سازند که هر یک نشانه‌ای از اندیشه‌ای تازه است. هوش مصنوعی امروز با الهام از همین ساختار، شبکه‌های عصبی می‌سازد تا یاد بگیرد، پیش‌بینی کند و بیافریند. این شکل، تصویری است از ذهنی که بی‌وقفه در حال پردازش است.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="atom">
+        <div class="container">
+            <h2 class="section-title">اتم‌های <span class="gradient-text">فناوری</span></h2>
+            <p class="section-desc">همه‌چیز از کوچک‌ترین واحدها آغاز می‌شود. اتم‌ها، ساختارهای بنیادین ماده، در دنیای دیجیتال به بیت‌ها و بایت‌ها تبدیل می‌شوند. هر ترانزیستور، هر مدار، هر پردازنده، همگی از همین ایده‌ی ساده‌ی «واحدهای سازنده» زاده شده‌اند. فناوری نیز مانند طبیعت، از ذره‌های ریز ساخته می‌شود و در نهایت، جهانی بزرگ می‌آفریند.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="key">
+        <div class="container">
+            <h2 class="section-title">کلید <span class="gradient-text">موفقیت</span></h2>
+            <p class="section-desc">دانش، کلیدی است که هر در بسته‌ای را باز می‌کند. موفقیت نه در یک قدم بزرگ، بلکه در هزاران قدم کوچک و پیوسته نهفته است. کنجکاوی، تمرین و پشتکار، دندانه‌های این کلید را می‌سازند. هر روز یاد بگیر، هر روز بساز، و بدان که قفل‌های بزرگ، با همین کلیدهای کوچک باز می‌شوند.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="infinity">
+        <div class="container">
+            <h2 class="section-title">دانش <span class="gradient-text">بی‌پایان</span></h2>
+            <p class="section-desc">مرزی برای یادگیری وجود ندارد. هر پاسخ، پرسشی تازه می‌سازد و هر افق، افقی دورتر را نشان می‌دهد. دانش مانند حلقه‌ای بی‌پایان است که هر چه بیشتر در آن پیش می‌روی، وسعت آن بیشتر می‌شود. پس هیچ‌گاه از پرسیدن دست نکش؛ چرا که کنجکاوی، موتور همیشگی پیشرفت است.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="star">
+        <div class="container">
+            <h2 class="section-title">ستاره‌های <span class="gradient-text">خلقت</span></h2>
+            <p class="section-desc">در آسمان بی‌کران، هر ستاره داستانی دارد. خلقت، از انفجار ستاره‌ها آغاز شد و امروز ما با همان عناصر، فکر می‌کنیم، می‌سازیم و می‌آفرینیم. هوش مصنوعی ابزاری است تا ستاره‌های تازه‌ای در آسمان ایده‌ها روشن کنیم. مسیر خود را در میان ستاره‌ها بیاب و بگذار نورت راه دیگران را روشن کند.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="heart">
+        <div class="container">
+            <h2 class="section-title">قلب <span class="gradient-text">خلاقیت</span></h2>
+            <p class="section-desc">خلاقیت، ضربان قلب هر آفرینش است. هوش مصنوعی می‌تواند ابزار باشد، اما احساس و نگاه انسانی است که به آن معنا می‌بخشد. با عشق بساز، با دقت بیندیش و با قلب خود انتخاب کن. فناوری بدون انسانیت، تنها ماشین است؛ اما با قلب، به هنر تبدیل می‌شود.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="gear">
+        <div class="container">
+            <h2 class="section-title">چرخ‌دنده‌های <span class="gradient-text">فناوری</span></h2>
+            <p class="section-desc">پشت هر فناوری روان، مکانیزمی دقیق نهفته است. چرخ‌دنده‌ها نماد هماهنگی و پیوستگی‌اند؛ هر جزء کوچک، وظیفه‌ای دارد و بدون آن، کل سیستم از کار می‌افتد. در دنیای دیجیتال نیز هر ماژول، هر تابع و هر خط کد، چرخ‌دنده‌ای است که در کنار دیگران، ماشین بزرگ فناوری را به حرکت درمی‌آورد.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="robot">
+        <div class="container">
+            <h2 class="section-title">ربات‌های <span class="gradient-text">هوشمند</span></h2>
+            <p class="section-desc">ربات‌ها دیگر فقط در فیلم‌های علمی-تخیلی نیستند؛ آن‌ها در کارخانه‌ها، بیمارستان‌ها و خانه‌های ما حضور دارند. همراهان دیجیتالی که یاد می‌گیرند، کمک می‌کنند و گاهی حتی الهام می‌بخشند. ربات هوشمند، ترکیبی است از سخت‌افزار دقیق و نرم‌افزاری که با محیط تعامل می‌کند. آینده‌ای که در آن انسان و ماشین در کنار هم می‌سازند، از همین امروز آغاز شده است.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="planet">
+        <div class="container">
+            <h2 class="section-title">سیاره‌ی <span class="gradient-text">ایده‌ها</span></h2>
+            <p class="section-desc">هر ایده، سیاره‌ای است که در مدار ذهن می‌چرخد. برخی کوچک و دورند، برخی بزرگ و درخشان. با پرورش ایده‌ها، آن‌ها را به واقعیت تبدیل می‌کنیم و جهانی تازه می‌سازیم. سیاره‌ی ایده‌ها مرزی ندارد؛ هر چه بیشتر بکاری، برداشت بیشتری خواهی داشت. امروز بذر یک ایده را بکار، فردا کهکشانی از امکان‌ها خواهد رویید.</p>
+        </div>
+    </section>
+
+    <section class="content-section" data-shape="sparkle">
+        <div class="container">
+            <h2 class="section-title">آماده‌ای <span class="gradient-text">شروع کنی؟</span></h2>
+            <p class="section-desc">همین حالا اولین قدم را بردار. لازم نیست همه‌چیز را بدانی؛ فقط کافی است کنجکاو باشی و بخواهی یاد بگیری. هر سفر بزرگ، با یک قدم کوچک آغاز می‌شود. دنیای جدیدی در انتظار توست؛ پس بزن بریم و آینده را با دستان خودت بساز!</p>
+            <a href="#hero" class="btn btn-gold">بزن بریم! 🚀</a>
+        </div>
+    </section>
+
+    <footer data-shape="wave">
+        <div class="container">
+            <p>© ۱۴۰۳ آکادمی شخصی النازحسینعلی | طراحی شده با ❤️</p>
+        </div>
+    </footer>
+
+<script>
+(() => {
+    'use strict';
+
+    const CONFIG = {
+        TARGET_COUNT: 4500,
+        MAX_DPR: 2,
+        MIN_SIZE: 0.5,
+        MAX_SIZE: 1.8,
+        MORPH_SPEED: 0.045,
+        DAMPING: 0.88,
+        MOUSE_RADIUS: 110,
+        MOUSE_FORCE: 2.2,
+        WAVE_AMPLITUDE: 2.5,
+        WAVE_SPEED: 0.0015,
+        REDUCED_MOTION: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        TEXT_TARGET_POINTS: 5000,
+    };
+
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const TAU = Math.PI * 2;
+
+    const PARTICLE_COLORS = [
+        '#a29bfe', '#00cec9', '#fdcb6e', '#e17055',
+        '#6c5ce7', '#74b9ff', '#fd79a8', '#55efc4', '#ffeaa7',
+    ];
+
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+
+    let width = 0, height = 0, dpr = 1;
+    let particles = [];
+    let currentShapeName = null;
+    let currentShapeText = null;
+    let targetPositions = null;
+    let timeMs = 0;
+    let mouseX = null, mouseY = null;
+    let running = true;
+    let lastTimestamp = 0;
+
+    // ✅ متغیرهای گذار (پخش‌شدن بین شکل‌ها)
+    let transitionState = 'idle';
+    let transitionTimer = null;
+    let pendingShape = null;
+    let pendingText = null;
+    const SCATTER_DURATION = 600;
+    const REBUILD_DELAY = 250;
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, CONFIG.MAX_DPR);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(CONFIG.TARGET_COUNT, Math.floor((width * height) / 380));
+
+        if (particles.length !== count) {
+            rebuildParticles(count);
+        } else {
+            for (const p of particles) {
+                p.x = Math.min(p.x, width);
+                p.y = Math.min(p.y, height);
+                p.targetX = p.x;
+                p.targetY = p.y;
+            }
+        }
+
+        currentShapeName = null;
+        currentShapeText = null;
+        lastActiveName = '';
+        textCache = null;
+
+        // ✅ ریست حالت گذار
+        transitionState = 'idle';
+        clearTimeout(transitionTimer);
+        pendingShape = null;
+        pendingText = null;
+
+        checkScroll(true);
+    }
+
+    function rebuildParticles(count) {
+        particles = new Array(count);
+        for (let i = 0; i < count; i++) {
+            particles[i] = {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: 0,
+                vy: 0,
+                targetX: 0,
+                targetY: 0,
+                baseSize: rand(CONFIG.MIN_SIZE, CONFIG.MAX_SIZE),
+                size: 0,
+                opacity: rand(0.35, 1),
+                phase: Math.random() * TAU,
+                speed: rand(0.8, 1.2),
+                color: PARTICLE_COLORS[(Math.random() * PARTICLE_COLORS.length) | 0],
+            };
+            particles[i].size = particles[i].baseSize;
+        }
+        targetPositions = new Float32Array(count * 2);
+    }
+
+    function getScatterPoints(count) {
+        const pts = new Array(count);
+        for (let i = 0; i < count; i++) {
+            pts[i] = { x: Math.random() * width, y: Math.random() * height };
+        }
+        return pts;
+    }
+
+    let textCache = null;
+
+    function getTextPoints(text, count) {
+        const cacheKey = `${text}|${width}x${height}`;
+        if (textCache && textCache.key === cacheKey) {
+            return sampleFromCache(textCache.points, count);
+        }
+
+        const tmp = document.createElement('canvas');
+        tmp.width = width;
+        tmp.height = height;
+        const tctx = tmp.getContext('2d');
+
+        const fontSize = Math.min(width, height) * 0.42;
+        tctx.font = `900 ${fontSize}px Vazirmatn, Tahoma, sans-serif`;
+        tctx.textAlign = 'center';
+        tctx.textBaseline = 'middle';
+        tctx.fillStyle = '#fff';
+        tctx.fillText(text, width / 2, height / 2);
+
+        const data = tctx.getImageData(0, 0, width, height).data;
+        const valid = [];
+        const totalPixels = width * height;
+        const step = Math.max(2, Math.round(Math.sqrt(totalPixels / CONFIG.TEXT_TARGET_POINTS)));
+        for (let y = 0; y < height; y += step) {
+            for (let x = 0; x < width; x += step) {
+                const a = data[(y * width + x) * 4 + 3];
+                if (a > 128) valid.push({ x, y });
+            }
+        }
+
+        if (valid.length === 0) return getScatterPoints(count);
+        textCache = { key: cacheKey, points: valid };
+
+        return sampleFromCache(valid, count);
+    }
+
+    function sampleFromCache(source, count) {
+        const out = new Array(count);
+        const len = source.length;
+        for (let i = 0; i < count; i++) {
+            const p = source[(Math.random() * len) | 0];
+            out[i] = { x: p.x + rand(-1, 1), y: p.y + rand(-1, 1) };
+        }
+        return out;
+    }
+
+    function getBookPoints(count, cx, cy) {
+        const pts = [];
+        const S = Math.min(width, height);
+        const pageW = S * 0.28;
+        const pageH = S * 0.36;
+        const spineW = S * 0.02;
+
+        const edgeCount = Math.floor(count * 0.3);
+        for (let i = 0; i < edgeCount; i++) {
+            const r = Math.random();
+            if (r < 0.4) {
+                pts.push({ x: cx + spineW / 2 + rand(0, pageW), y: cy - pageH / 2 });
+                pts.push({ x: cx + spineW / 2 + rand(0, pageW), y: cy + pageH / 2 });
+            } else if (r < 0.8) {
+                pts.push({ x: cx - spineW / 2 - rand(0, pageW), y: cy - pageH / 2 });
+                pts.push({ x: cx - spineW / 2 - rand(0, pageW), y: cy + pageH / 2 });
+            } else {
+                const side = Math.random() < 0.5 ? 1 : -1;
+                pts.push({ x: cx + side * (spineW / 2 + pageW), y: cy - pageH / 2 + rand(0, pageH) });
+            }
+        }
+
+        while (pts.length < count) {
+            const side = Math.random() < 0.5 ? 1 : -1;
+            const lineCount = 12;
+            const lineIdx = Math.floor(Math.random() * lineCount);
+            const lineY = cy - pageH / 2 + (pageH / lineCount) * (lineIdx + 0.5);
+            const margin = pageW * 0.1;
+            const lineX = cx + side * (spineW / 2 + margin + Math.random() * (pageW - 2 * margin));
+            pts.push({ x: lineX, y: lineY + rand(-0.5, 0.5) });
+        }
+
+        return pts.slice(0, count);
+    }
+
+    function getBrainPoints(count, cx, cy) {
+        const pts = [];
+        const S = Math.min(width, height);
+        const R = S * 0.26;
+
+        function noise(x, y) {
+            return Math.sin(x * 0.05) * Math.cos(y * 0.05) *
+                   Math.sin(x * 0.1 + y * 0.1) * Math.cos(x * 0.02 - y * 0.03);
+        }
+
+        let attempts = 0;
+        while (pts.length < count && attempts < count * 10) {
+            attempts++;
+            const a = Math.random() * TAU;
+            const r = Math.sqrt(Math.random());
+
+            let x = Math.cos(a) * r;
+            let y = Math.sin(a) * r;
+
+            x *= R;
+            y *= R * 1.1;
+
+            const n = noise(x, y) * R * 0.25;
+
+            x += (x / R) * n;
+            y += (y / (R * 1.1)) * n;
+
+            if (Math.abs(x) < R * 0.08) continue;
+
+            if (y > R * 0.5) {
+                x *= 0.8;
+            }
+
+            if ((x * x) / (R * R) + (y * y) / (R * 1.1 * R * 1.1) > 1.1) continue;
+
+            pts.push({ x: cx + x, y: cy + y });
+        }
+
+        while (pts.length < count) {
+            pts.push({ x: cx + rand(-R, R), y: cy + rand(-R, R) });
+        }
+        return pts;
+    }
+
+    function getAtomPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const R = Math.min(width, height) * 0.26;
+        const orbits = [
+            { rx: R, ry: R * 0.38, rot: 0 },
+            { rx: R, ry: R * 0.38, rot: Math.PI / 3 },
+            { rx: R, ry: R * 0.38, rot: -Math.PI / 3 },
+        ];
+
+        for (let i = 0; i < count; i++) {
+            const o = orbits[(Math.random() * orbits.length) | 0];
+            const a = Math.random() * TAU;
+            const cosR = Math.cos(o.rot), sinR = Math.sin(o.rot);
+            const lx = Math.cos(a) * o.rx;
+            const ly = Math.sin(a) * o.ry;
+            pts[i] = {
+                x: cx + lx * cosR - ly * sinR + rand(-1.5, 1.5),
+                y: cy + lx * sinR + ly * cosR + rand(-1.5, 1.5),
+            };
+        }
+        return pts;
+    }
+
+    function getKeyPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const headR = S * 0.10;
+        const shaftLen = S * 0.28;
+        const shaftHalf = S * 0.018;
+
+        for (let i = 0; i < count; i++) {
+            const r = Math.random();
+            if (r < 0.30) {
+                const a = Math.random() * TAU;
+                const rad = headR * (0.55 + Math.random() * 0.45);
+                pts[i] = {
+                    x: cx - shaftLen / 2 - headR * 0.4 + Math.cos(a) * rad,
+                    y: cy + Math.sin(a) * rad,
+                };
+            } else if (r < 0.72) {
+                pts[i] = {
+                    x: cx - shaftLen / 2 + Math.random() * shaftLen,
+                    y: cy + rand(-shaftHalf, shaftHalf),
+                };
+            } else {
+                const toothCount = 5;
+                const toothH = S * 0.05;
+                const toothW = S * 0.014;
+                const tIndex = (Math.random() * toothCount) | 0;
+                const tX = cx + shaftLen * 0.1 + tIndex * (shaftLen * 0.16);
+                const dir = tIndex % 2 === 0 ? 1 : -1;
+                pts[i] = {
+                    x: tX + rand(-toothW / 2, toothW / 2),
+                    y: cy + dir * (shaftHalf + Math.random() * toothH),
+                };
+            }
+        }
+        return pts;
+    }
+
+    function getInfinityPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const s = S * 0.20;
+        for (let i = 0; i < count; i++) {
+            const t = Math.random() * TAU;
+            const denom = 1 + Math.sin(t) * Math.sin(t);
+            pts[i] = {
+                x: cx + (s * Math.cos(t)) / denom + rand(-1.5, 1.5),
+                y: cy + (s * Math.sin(t) * Math.cos(t)) / denom + rand(-1.5, 1.5),
+            };
+        }
+        return pts;
+    }
+
+    function getStarPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const outer = S * 0.26;
+        const inner = outer * 0.42;
+        const spikes = 5;
+
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const spikeAngle = TAU / spikes;
+            const idx = Math.floor(a / spikeAngle);
+            const local = (a - idx * spikeAngle) / spikeAngle;
+            const maxR = local < 0.5
+                ? inner + (outer - inner) * (local * 2)
+                : outer - (outer - inner) * ((local - 0.5) * 2);
+            const r = Math.sqrt(Math.random()) * maxR;
+            pts[i] = {
+                x: cx + Math.cos(a - Math.PI / 2) * r,
+                y: cy + Math.sin(a - Math.PI / 2) * r,
+            };
+        }
+        return pts;
+    }
+
+    function getHeartPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const scale = S * 0.014;
+
+        for (let i = 0; i < count; i++) {
+            const t = Math.random() * TAU;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const fill = Math.sqrt(Math.random());
+            pts[i] = {
+                x: cx + x * scale * fill,
+                y: cy + y * scale * fill,
+            };
+        }
+        return pts;
+    }
+
+    function getGearPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const outer = S * 0.22;
+        const inner = outer * 0.78;
+        const teeth = 12;
+        const toothDepth = (outer - inner) / outer;
+
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const toothPhase = (a * teeth / TAU) % 1;
+            let rFactor;
+            if (toothPhase < 0.5) {
+                rFactor = 1;
+            } else if (toothPhase < 0.6) {
+                rFactor = 1 - (toothPhase - 0.5) / 0.1 * toothDepth;
+            } else if (toothPhase < 0.9) {
+                rFactor = inner / outer;
+            } else {
+                rFactor = inner / outer + (toothPhase - 0.9) / 0.1 * toothDepth;
+            }
+            const r = outer * rFactor;
+            pts[i] = {
+                x: cx + Math.cos(a) * r,
+                y: cy + Math.sin(a) * r,
+            };
+        }
+        return pts;
+    }
+
+    function getRobotPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const headR = S * 0.13;
+        const bodyW = S * 0.22;
+        const bodyH = S * 0.22;
+        const headY = cy - S * 0.20;
+        const bodyY = cy + S * 0.06;
+
+        for (let i = 0; i < count; i++) {
+            const r = Math.random();
+
+            if (r < 0.30) {
+                const a = Math.random() * TAU;
+                const rad = headR * Math.sqrt(Math.random());
+                pts[i] = { x: cx + Math.cos(a) * rad, y: headY + Math.sin(a) * rad };
+            } else if (r < 0.35) {
+                const a = Math.random() * TAU;
+                const rad = headR * 0.18 * Math.sqrt(Math.random());
+                pts[i] = { x: cx - headR * 0.38 + Math.cos(a) * rad, y: headY - headR * 0.15 + Math.sin(a) * rad };
+            } else if (r < 0.40) {
+                const a = Math.random() * TAU;
+                const rad = headR * 0.18 * Math.sqrt(Math.random());
+                pts[i] = { x: cx + headR * 0.38 + Math.cos(a) * rad, y: headY - headR * 0.15 + Math.sin(a) * rad };
+            } else if (r < 0.44) {
+                const t = Math.random();
+                const mx = cx - headR * 0.4 + t * headR * 0.8;
+                pts[i] = { x: mx, y: headY + headR * 0.4 + rand(-1, 1) };
+            } else if (r < 0.47) {
+                const t = Math.random();
+                pts[i] = {
+                    x: cx + rand(-S * 0.005, S * 0.005),
+                    y: headY - headR - t * S * 0.10,
+                };
+            } else if (r < 0.50) {
+                const a = Math.random() * TAU;
+                const rad = S * 0.018 * Math.sqrt(Math.random());
+                pts[i] = {
+                    x: cx + Math.cos(a) * rad,
+                    y: headY - headR - S * 0.10 + Math.sin(a) * rad,
+                };
+            } else if (r < 0.75) {
+                const a = Math.random() * TAU;
+                const rad = Math.sqrt(Math.random());
+                pts[i] = {
+                    x: cx + Math.cos(a) * bodyW * 0.6 * rad,
+                    y: bodyY + Math.sin(a) * bodyH * 0.7 * rad,
+                };
+            } else if (r < 0.87) {
+                const t = Math.random();
+                const shoulderX = cx - bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.1;
+                pts[i] = {
+                    x: shoulderX - Math.sin(angle) * S * 0.10 * t - S * 0.02,
+                    y: shoulderY + Math.cos(angle) * S * 0.10 * t,
+                };
+            } else {
+                const t = Math.random();
+                const shoulderX = cx + bodyW * 0.6;
+                const shoulderY = bodyY - bodyH * 0.2;
+                const angle = 0.3 + t * 1.1;
+                pts[i] = {
+                    x: shoulderX + Math.sin(angle) * S * 0.10 * t + S * 0.02,
+                    y: shoulderY + Math.cos(angle) * S * 0.10 * t,
+                };
+            }
+        }
+        return pts;
+    }
+
+    function getPlanetPoints(count, cx, cy) {
+        const pts = new Array(count);
+        const S = Math.min(width, height);
+        const R = S * 0.18;
+        const ringRx = R * 1.9;
+        const ringRy = R * 0.45;
+
+        for (let i = 0; i < count; i++) {
+            if (Math.random() < 0.72) {
+                const a = Math.random() * TAU;
+                const r = R * Math.sqrt(Math.random());
+                pts[i] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+            } else {
+                const a = Math.random() * TAU;
+                const wobble = 1 + Math.sin(a * 3) * 0.04;
+                pts[i] = {
+                    x: cx + Math.cos(a) * ringRx * wobble,
+                    y: cy + Math.sin(a) * ringRy * wobble,
+                };
+            }
+        }
+        return pts;
+    }
+
+    function getWavePoints(count) {
+        const pts = new Array(count);
+        const footerEl = document.querySelector('footer');
+        const rect = footerEl ? footerEl.getBoundingClientRect() : null;
+        const w = width * 0.9;
+        const amp = 20;
+        const cy = rect ? rect.top + rect.height / 2 : height / 2;
+        const cx = width / 2;
+        for (let i = 0; i < count; i++) {
+            const t = Math.random();
+            const x = cx - w / 2 + t * w;
+            const y = cy + Math.sin(t * Math.PI * 6) * amp + rand(-3, 3);
+            pts[i] = { x, y };
+        }
+        return pts;
+    }
+
+    function getCirclePoints(count, cx, cy) {
+        const pts = new Array(count);
+        const R = Math.min(width, height) * 0.26;
+        for (let i = 0; i < count; i++) {
+            const a = Math.random() * TAU;
+            const r = R * Math.sqrt(Math.random());
+            pts[i] = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        }
+        return pts;
+    }
+
+    function assignSorted(points) {
+        const validPoints = (Array.isArray(points) ? points : []).filter(
+            p => p && Number.isFinite(p.x) && Number.isFinite(p.y)
+        );
+        if (!validPoints.length || !particles.length) return;
+
+        const cx = width / 2;
+        const cy = height / 2;
+        const count = particles.length;
+
+        const sortedPoints = validPoints.slice().sort((a, b) => {
+            const aa = Math.atan2(a.y - cy, a.x - cx);
+            const ab = Math.atan2(b.y - cy, b.x - cx);
+            if (aa !== ab) return aa - ab;
+
+            const da = (a.x - cx) ** 2 + (a.y - cy) ** 2;
+            const db = (b.x - cx) ** 2 + (b.y - cy) ** 2;
+            return da - db;
+        });
+
+        const targets = new Array(count);
+        if (sortedPoints.length === count) {
+            for (let i = 0; i < count; i++) targets[i] = sortedPoints[i];
+        } else {
+            for (let i = 0; i < count; i++) {
+                const index = Math.min(
+                    sortedPoints.length - 1,
+                    Math.floor((i / count) * sortedPoints.length)
+                );
+                targets[i] = sortedPoints[index];
+            }
+        }
+
+        const indexed = particles.map((p, i) => ({ i, p }));
+        indexed.sort((A, B) => {
+            const aa = Math.atan2(A.p.y - cy, A.p.x - cx);
+            const ab = Math.atan2(B.p.y - cy, B.p.x - cx);
+            if (aa !== ab) return aa - ab;
+
+            const da = (A.p.x - cx) ** 2 + (A.p.y - cy) ** 2;
+            const db = (B.p.x - cx) ** 2 + (B.p.y - cy) ** 2;
+            return da - db;
+        });
+
+        for (let k = 0; k < count; k++) {
+            const p = indexed[k].p;
+            const target = targets[k];
+            p.targetX = target.x;
+            p.targetY = target.y;
+
+            targetPositions[indexed[k].i * 2] = target.x;
+            targetPositions[indexed[k].i * 2 + 1] = target.y;
+        }
+    }
+
+    function updateTargetShape(shapeName, text) {
+        if (shapeName === currentShapeName && text === currentShapeText) return;
+        currentShapeName = shapeName;
+        currentShapeText = text || '';
+
+        const count = particles.length;
+        const cx = width / 2;
+        const cy = height / 2;
+        let pts;
+
+        switch (shapeName) {
+            case 'text':       pts = getTextPoints(text || 'AI', count); break;
+            case 'book':       pts = getBookPoints(count, cx, cy); break;
+            case 'brain':      pts = getBrainPoints(count, cx, cy); break;
+            case 'atom':       pts = getAtomPoints(count, cx, cy); break;
+            case 'key':        pts = getKeyPoints(count, cx, cy); break;
+            case 'infinity':   pts = getInfinityPoints(count, cx, cy); break;
+            case 'star':       pts = getStarPoints(count, cx, cy); break;
+            case 'heart':      pts = getHeartPoints(count, cx, cy); break;
+            case 'gear':       pts = getGearPoints(count, cx, cy); break;
+            case 'robot':      pts = getRobotPoints(count, cx, cy); break;
+            case 'planet':     pts = getPlanetPoints(count, cx, cy); break;
+            case 'wave':       pts = getWavePoints(count); break;
+            case 'circle':     pts = getCirclePoints(count, cx, cy); break;
+            case 'scatter':
+            default:           pts = getScatterPoints(count); break;
+        }
+
+        assignSorted(pts);
+    }
+
+    function animate(ts) {
+        if (!running) return;
+
+        if (lastTimestamp === 0) lastTimestamp = ts;
+        const dt = Math.min((ts - lastTimestamp) / 16.667, 3);
+        lastTimestamp = ts;
+        timeMs += dt * 16.667;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(5, 5, 16, 0.35)';
+        ctx.fillRect(0, 0, width, height);
+
+        const waveAmp = CONFIG.REDUCED_MOTION ? 0 : CONFIG.WAVE_AMPLITUDE;
+        const waveSpeed = CONFIG.WAVE_SPEED;
+        const morphSpeed = CONFIG.MORPH_SPEED * (CONFIG.REDUCED_MOTION ? 3 : 1);
+        const damping = CONFIG.DAMPING;
+        const mouseR = CONFIG.MOUSE_RADIUS;
+        const mouseForce = CONFIG.MOUSE_FORCE;
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            const waveX = Math.sin(timeMs * waveSpeed + p.phase) * waveAmp;
+            const waveY = Math.cos(timeMs * waveSpeed * 1.3 + p.phase) * waveAmp;
+
+            const tx = p.targetX + waveX;
+            const ty = p.targetY + waveY;
+
+            const dx = tx - p.x;
+            const dy = ty - p.y;
+
+            p.vx += dx * morphSpeed;
+            p.vy += dy * morphSpeed;
+            p.vx *= damping;
+            p.vy *= damping;
+
+            if (mouseX !== null) {
+                const mdx = p.x - mouseX;
+                const mdy = p.y - mouseY;
+                const md2 = mdx * mdx + mdy * mdy;
+                if (md2 < mouseR * mouseR && md2 > 0.01) {
+                    const md = Math.sqrt(md2);
+                    const force = (1 - md / mouseR) * mouseForce;
+                    p.vx += (mdx / md) * force;
+                    p.vy += (mdy / md) * force;
+                }
+            }
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+            p.size = p.baseSize + Math.min(speed * 0.35, 0.9);
+
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, TAU);
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+    }
+
+    const sections = document.querySelectorAll('.content-section');
+    const hero = document.getElementById('hero');
+    const footer = document.querySelector('footer');
+    const allShapes = [hero, ...sections, footer].filter(Boolean);
+
+    let ticking = false;
+    let lastActiveName = '';
+
+    function checkScroll(force = false) {
+        const mid = window.innerHeight / 2;
+        let activeEl = null;
+        let minDist = Infinity;
+
+        for (const el of allShapes) {
+            const r = el.getBoundingClientRect();
+            const center = r.top + r.height / 2;
+            const d = Math.abs(center - mid);
+            if (d < minDist) {
+                minDist = d;
+                activeEl = el;
+            }
+        }
+
+        let activeShape = 'scatter';
+        let activeText = '';
+
+        if (activeEl === hero) {
+            activeShape = 'circle';
+        } else if (activeEl === footer) {
+            activeShape = 'wave';
+        } else if (activeEl) {
+            activeShape = activeEl.dataset.shape || 'scatter';
+            activeText = activeEl.dataset.text || '';
+        }
+
+        const key = activeShape + '|' + activeText;
+
+        // ✅ اگر شکل عوض شد و در حال گذار نیستیم، فرآیند پخش‌شدن را شروع کن
+        if ((force || key !== lastActiveName) && transitionState === 'idle') {
+            lastActiveName = key;
+
+            if (force) {
+                // اولین بار: مستقیم شکل ساخته شود
+                updateTargetShape(activeShape, activeText);
+            } else {
+                // شروع فاز پخش‌شدن توی کل صفحه
+                transitionState = 'scattering';
+                pendingShape = activeShape;
+                pendingText = activeText;
+
+                const scatterPts = getScatterPoints(particles.length);
+                assignSorted(scatterPts);
+
+                clearTimeout(transitionTimer);
+                transitionTimer = setTimeout(() => {
+                    transitionState = 'waiting';
+                    transitionTimer = setTimeout(() => {
+                        updateTargetShape(pendingShape, pendingText);
+                        transitionState = 'idle';
+                    }, REBUILD_DELAY);
+                }, SCATTER_DURATION);
+            }
+        }
+
+        const scrollY = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (scrollY / docH) * 100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            checkScroll();
+            ticking = false;
+        });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        mouseX = null;
+        mouseY = null;
+    });
+
+    document.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+        mouseX = null;
+        mouseY = null;
+    });
+
+    async function start() {
+        if (document.fonts && document.fonts.ready) {
+            try { await document.fonts.ready; } catch (_) {}
+        }
+
+        resize();
+        checkScroll(true);
+        requestAnimationFrame(animate);
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 150);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                running = false;
+            } else if (!running) {
+                running = true;
+                lastTimestamp = 0;
+                requestAnimationFrame(animate);
+            }
+        });
+    }
+
+    start();
+})();
+</script>
+</body>
+</html>
